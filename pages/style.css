@@ -1,0 +1,681 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", serif;
+    background: var(--bg-secondary);
+    min-height: 100dvh;
+}
+
+:root {
+    --nav-padding: 15px;
+
+    /* ==================================================
+       PRIMARY BRAND: RIVER
+       Use for:
+       - Main brand color
+       - Primary buttons
+       - Headers and navigation
+       - Links and key interactive elements
+       - Charts/graphs primary data series
+       ================================================== */
+    --river-900: #264D63;
+    --river-700: #3F6F89;
+    --river-500: #5B8FA8;
+    --river-300: #86B4C7;
+    --river-100: #D7EAF1;
+
+
+
+    /* ==================================================
+       SECONDARY BRAND: LAKE
+       Use for:
+       - Supporting UI elements
+       - Secondary buttons
+       - Info cards and callouts
+       - Alternate chart series
+       - Background accents
+       ================================================== */
+    --lake-900: #2E6785;
+    --lake-700: #4C89A9;
+    --lake-500: #6DA9C8;
+    --lake-300: #A1CCE0;
+    --lake-100: #E2F2F8;
+
+
+
+    /* ==================================================
+       NATURE / GROWTH: SAGE
+       Use for:
+       - Success states
+       - Sustainability themes
+       - Positive KPIs and metrics
+       - Growth indicators
+       - Tertiary backgrounds
+       ================================================== */
+    --sage-900: #526A56;
+    --sage-700: #67836B;
+    --sage-500: #7A9E7E;
+    --sage-300: #A5C0A8;
+    --sage-100: #E6F0E6;
+
+
+
+    /* ==================================================
+       SUPPORTING ACCENT: TEAL
+       Use for:
+       - Feature highlights
+       - Informational badges
+       - Hover states
+       - Section dividers
+       - Decorative accents
+       ================================================== */
+    --teal-900: #3F6E69;
+    --teal-700: #4E837D;
+    --teal-500: #5C948D;
+    --teal-300: #8BB8B2;
+    --teal-100: #DDF0EE;
+
+
+
+    /* ==================================================
+       EMPHASIS / ATTENTION: GOLD
+       Use for:
+       - CTAs and featured content
+       - Awards, achievements, milestones
+       - Warning-adjacent highlights
+       - Premium features
+       - Important data callouts
+       ================================================== */
+    --gold-900: #8E7030;
+    --gold-700: #B08F44;
+    --gold-500: #D9B65D;
+    --gold-300: #E8CF8A;
+    --gold-100: #F8F2DB;
+
+
+
+    /* ==================================================
+       NEUTRALS
+       Use for:
+       - Typography
+       - Borders
+       - Backgrounds
+       - Layout structure
+       - Disabled states
+       ================================================== */
+    --neutral-950: #111315;
+    --neutral-900: #1B1D1F;
+    --neutral-800: #2C3033;
+    --neutral-700: #444A4E;
+    --neutral-500: #778086;
+    --neutral-300: #B9C0C5;
+    --neutral-100: #EEF1F3;
+    --neutral-50: #F8FAFB;
+
+
+
+    /* ==================================================
+       SURFACE BACKGROUNDS
+       ================================================== */
+    --bg-primary: #F8FAFB;
+    /* Main page background */
+    --bg-secondary: #EEF1F3;
+    /* Cards, panels */
+    --bg-tertiary: #E6F0E6;
+    /* Highlighted sections */
+
+
+    /* ==================================================
+       TYPOGRAPHY
+       ================================================== */
+    --text-primary: #111315;
+    /* Main content */
+    --text-secondary: #444A4E;
+    /* Supporting text */
+    --text-muted: #778086;
+    /* Captions, metadata */
+    --text-inverse: #FFFFFF;
+    /* Text on dark backgrounds */
+
+
+
+    /* ==================================================
+       SEMANTIC BRAND TOKENS
+       Always use these first before directly using
+       palette colors in components.
+       ================================================== */
+    --brand-primary: var(--river-500);
+    --brand-secondary: var(--sage-500);
+    --brand-accent: var(--gold-500);
+    --brand-tertiary: var(--teal-500);
+
+
+
+    /* ==================================================
+       STATUS COLORS
+       ================================================== */
+    --success: #679E6B;
+    /* Success messages */
+    --info: #5B8FA8;
+    /* Information states */
+    --warning: #D9B65D;
+    /* Warning states */
+    --danger: #B35D5D;
+    /* Errors/destructive actions */
+
+
+
+    /* ==================================================
+       GRADIENTS
+       ================================================== */
+
+    /* Brand / Hero sections */
+    --gradient-river:
+        linear-gradient(135deg,
+            #3F6F89 0%,
+            #5B8FA8 50%,
+            #86B4C7 100%);
+
+    /* Growth / Success / Sustainability */
+    --gradient-growth:
+        linear-gradient(135deg,
+            #67836B 0%,
+            #7A9E7E 50%,
+            #A5C0A8 100%);
+
+    /* Nature / Product Features */
+    --gradient-nature:
+        linear-gradient(135deg,
+            #3F6E69 0%,
+            #5C948D 50%,
+            #8BB8B2 100%);
+
+    /* Premium / Future / Highlight Sections */
+    --gradient-horizon:
+        linear-gradient(135deg,
+            #5B8FA8 0%,
+            #7A9E7E 50%,
+            #D9B65D 100%);
+}
+
+nav#main-navbar {
+    padding: 6px var(--nav-padding);
+    display: grid;
+    position: sticky;
+    top: 0;
+    align-items: center;
+    grid-template-columns: 1fr 1fr 1fr;
+    z-index: 100;
+    transition: background 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+    background: var(--bg-secondary);
+    margin-top: 5px;
+
+    &>span {
+        width: 100%;
+        gap: 6px;
+    }
+
+    &>span:nth-of-type(2) {
+        display: flex;
+        justify-content: center;
+    }
+
+    &>span:nth-last-of-type(1) {
+        display: flex;
+        justify-content: right;
+        width: 100%;
+    }
+
+    img {
+        height: 45px;
+    }
+}
+
+main:has(:not(.header-card)) {
+    padding: 12px;
+}
+
+nav .divider-vert {
+    width: 3px;
+    height: 25px;
+    background: var(--lake-700);
+}
+
+nav#main-navbar.bg {
+    background: var(--neutral-100);
+}
+
+.right-btns {
+    display: flex;
+    align-items: center;
+}
+
+#account-chip {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    background: var(--lake-300);
+    padding: 8px 12px;
+    border-radius: 10px;
+    height: fit-content;
+    border: none;
+    font-family: "Plus Jakarta Sans";
+    grid-template-columns: auto 1fr;
+    min-width: 240px;
+
+    b {
+        font-size: 1.2rem;
+        color: var(--river-900);
+    }
+
+    &>div.my-acc-no-login {
+        text-align: left;
+    }
+
+    &>i {
+        font-size: 2.5em !important;
+        text-align: right;
+    }
+
+    &:focus-visible,
+    &:hover,
+    &.hover-force {
+        outline: 2px solid var(--lake-900);
+        outline-offset: 3px;
+        background: color-mix(in srgb, var(--lake-300), gray 30%);
+    }
+}
+
+.material-symbols-rounded {
+    font-weight: 900;
+    font-size: 1rem !important;
+}
+
+.main-navigation {
+    display: flex;
+    gap: 3px;
+    height: 100%;
+    display: inline-grid;
+    align-items: center;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border-radius: 30px;
+
+    button,
+    a {
+        position: relative;
+        background: none;
+        border: 1px solid transparent;
+        padding: 4px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Poppins";
+        overflow: hidden;
+        outline: 2px solid transparent;
+        border-radius: 40px;
+        font-size: 1em;
+    }
+
+    button:hover,
+    button:focus,
+    a:hover,
+    a:focus-within {
+        outline: 2px solid var(--river-900);
+        outline-offset: 3px;
+        background: rgba(128, 128, 128, 0.134);
+        cursor: pointer;
+        border-color: var(--lake-500);
+    }
+}
+
+.right-btns {
+    button {
+        border-radius: 20px;
+    }
+}
+
+i {
+    font-size: inherit;
+    user-select: none;
+}
+
+main {
+    padding: 2px;
+}
+
+#header-card-cont {
+    display: flex;
+    scroll-snap-type: x mandatory;
+    min-height: 60vh;
+    height: 100dvh;
+    max-height: 600px;
+    overflow: scroll;
+    gap: 5px;
+}
+
+.header-card {
+    min-width: calc(100% - var(--nav-padding) * 2 + 5px);
+    padding: 10px calc(var(--nav-padding) - 4px);
+    width: 100%;
+    scroll-snap-align: center;
+    border-radius: var(--nav-padding);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+
+    background-position: center;
+    background-size: cover !important;
+
+    h1 {
+        font-family: "Outfit";
+        font-weight: 700;
+    }
+
+    .background-content {
+        z-index: -1;
+        position: absolute;
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+    }
+
+    .top-img {
+        height: 40px;
+    }
+}
+
+.all-about-bluebird {
+    background: var(--lake-300);
+    border-radius: 80px 80px 24px 24px;
+    padding: 40px 12px;
+}
+
+.section-emp-header {
+    text-align: center;
+
+    h1 {
+        font-size: 3.3rem;
+    }
+
+    p {
+        font-size: 1.3rem;
+    }
+}
+
+#content-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+@media (max-width: 931.99px) {
+    #content-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.content-card {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 25px;
+    min-height: 300px;
+
+    .top-img {
+        max-height: 400px;
+        max-width: 50%;
+    }
+}
+
+.card {
+    padding: 12px;
+    border-radius: 20px;
+
+    &>.links {
+        padding: 15px 0;
+    }
+
+    a,
+    button {
+        margin-top: 5px;
+        padding: 12px;
+        border-radius: 50px;
+        text-decoration: none;
+    }
+
+    a:nth-of-type(1),
+    button:nth-of-type(1) {
+        background: var(--lake-300);
+        color: var(--text-primary);
+
+        &:hover {
+            background: var(--lake-500);
+        }
+    }
+
+    a:hover,
+    button:hover {
+        background: light-dark(#00000020, #ffffff20);
+    }
+}
+
+.three-column-cards-with-header {
+    display: grid;
+    grid-template-areas:
+        "header header header"
+        "card1 card2 card3";
+    row-gap: 12px;
+    column-gap: 4px;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    h1 {
+        text-align: center;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        min-height: 250px;
+        outline: 1px solid var(--brand-secondary);
+        background: var(--bg-tertiary);
+
+        p {
+            padding: 0;
+            margin: 0 0 3px 0;
+        }
+    }
+}
+
+.ctnt-container:has(.side-img) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .regular-content {
+        text-align: left;
+    }
+
+    .side-img {
+        max-width: 40%;
+    }
+
+    .header-links {
+        justify-content: left;
+    }
+}
+
+.header-links {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+
+    &> :first-child {
+        background: var(--brand-primary);
+        color: var(--text-inverse);
+
+        &:hover,
+        &:focus-within {
+            background: var(--river-900);
+        }
+    }
+
+    a,
+    button {
+        padding: 12px 20px;
+        display: inline;
+        border-radius: 30px;
+        background: none;
+        border: none;
+        text-decoration: none;
+        color: color-mix(in srgb, var(--lake-900), var(--text-primary));
+        border: 1px solid var(--river-300);
+        appearance: none;
+        font-weight: 450;
+        font-family: "Plus Jakarta Sans";
+
+        &:hover,
+        &:focus-within {
+            outline: 2px solid var(--lake-900);
+            outline-offset: 3px;
+            background: color-mix(in oklab, var(--river-100) 80%, var(--river-300));
+        }
+    }
+}
+
+.context-menu-backdrop {
+    background: color-mix(in srgb, var(--river-500), transparent 70%);
+}
+
+.context-menu,
+.context-submenu {
+    background: var(--river-100);
+    padding: 12px 10px;
+    border-radius: 10px;
+    opacity: 0;
+    scale: 0.95;
+    min-width: 200px;
+    position: relative;
+}
+
+.context-menu-category {
+    color: var(--neutral-500);
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--river-700);
+}
+
+.submenu-chevron {
+    position: absolute;
+    right: 20px;
+
+    i {
+        font-size: 1.5rem !important;
+    }
+}
+
+.context-menu {
+    min-width: 400px;
+}
+
+.context-menu-item {
+    padding: 12px 8px;
+    border-radius: 10px;
+    cursor: default !important;
+    position: relative;
+
+    &:hover {
+        background: var(--lake-300);
+    }
+}
+
+.context-menu.open,
+.context-submenu.open {
+    opacity: 1;
+    scale: 1;
+    transition: 0.2s;
+}
+
+.context-menu-item:has(.account-context-section) {
+    padding: 0;
+}
+
+.account-context-section {
+    background: var(--lake-300);
+    padding: 8px;
+    margin: 1px 0;
+
+    &.loggedInHeader {
+        text-align: center;
+        border-radius: 8px 8px 0 0;
+    }
+
+    &.accountInfo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        h3 {
+            padding: 0;
+            margin: 0;
+        }
+
+        i.account-icon {
+            font-size: 2.3rem !important;
+        }
+    }
+}
+
+.acc-context-more {
+    border-radius: 0 0 8px 8px;
+    padding: 12px 10px;
+
+    &:hover {
+        background: var(--river-300);
+    }
+}
+
+footer {
+    padding: 12px;
+    background: var(--river-300);
+    border-top: 4px solid var(--river-900);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.circle-img {
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+}
+
+.citation {
+    background: var(--neutral-300);
+    width: fit-content;
+    padding: 8px;
+    border-radius: 15px;
+
+    a {
+        padding: 0;
+        background: none !important;
+
+        &:hover {
+            text-decoration: underline;
+            background: none;
+        }
+    }
+}

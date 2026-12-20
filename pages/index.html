@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Bluebird: Shaping the World</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0,0&icon_names=account_circle,chevron_right,dark_mode,light_mode,logout,manage_accounts,search,stat_minus_1,team_dashboard" />
+</head>
+
+<body>
+    <nav id="main-navbar">
+        <span class="img-nav" style="align-items: center; display: flex;">
+            <img src="images/bluebird_2027.png" alt="" srcset="">
+            <b style="font-family: 'DM Sans'; font-size: 1.3rem;">Bluebird</b>
+        </span>
+        <span class="main-navigation">
+            <button class="nav-drop">Products <i class="material-symbols-rounded">stat_minus_1</i></button>
+            <button class="nav-drop">Journey <i class="material-symbols-rounded">stat_minus_1</i></button>
+            <button class="nav-drop">Support <i class="material-symbols-rounded">stat_minus_1</i></button>
+            <button class="nav-drop">About <i class="material-symbols-rounded">stat_minus_1</i></button>
+            <button><i class="material-symbols-rounded">search</i> Search</button>
+        </span>
+        <span class="right-btns">
+            <button><i class="material-symbols-rounded">dark_mode</i></button>
+            <button id="account-chip">
+                <div class="my-acc-no-login">
+                    <b>My Account</b>
+                    <br>
+                    <span>Sign in or create a Bluebird Account</span>
+                </div>
+                <i class="material-symbols-rounded">account_circle</i>
+            </button>
+        </span>
+    </nav>
+    <section id="header-card-cont"></section>
+    <main>
+        <section class="all-about-bluebird">
+            <div class="section-emp-header">
+                <h1>Explore The Rest of the Bluebird Universe.</h1>
+                <p>See what else is happening throughout our products.</p>
+            </div>
+            <div id="content-cards"></div>
+        </section>
+        <section class="card" style="background: var(--gold-300); border-radius: 24px; margin-top: 8px;">
+            <div class="section-emp-header">
+                <h1>"Hi, I am also Solo Developer Creating "Stuff'"</h1>
+                <p>Currently practicing on coding, I am aiming for a successful future. From having a legacy of
+                    excelence in
+                    school to wanting to help out others as much as I can, I am delvering <b>what we need</b>.</p>
+            </div>
+            <div class="three-column-cards-with-header">
+                <div style="grid-area: card1;">
+                    <img class="circle-img" src="https://pix4free.org/assets/library/2021-07-05/originals/academics.jpg"
+                        alt="Academics" loading="lazy">
+                    <h2>Academically</h2>
+                    <p>Currently a 4.0 GPA student and an amazing plan on taking more AP classes (currently taking one),
+                        I am showing that excellence is the biggest power I can have and everything is possible. With
+                        that, I want to inspire others to be successful as well. As a result, I am working on something
+                        new...</p>
+                </div>
+                <div style="grid-area: card2;">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/woods-outdoors_EAA4310642.jpg" alt="Nature"
+                        class="circle-img">
+                    <h2>Outside World</h2>
+                    <p>A golfer, explorer, "outdoorsy", and everything in between. Otherwise, I would spend my time
+                        "doomscrolling", playing video games, and just living life.</p>
+                    <br>
+                    <div class="citation"><a href="https://stocksnap.io/photo/woods-outdoors-EAA4310642">Photo</a> by <a
+                            href="https://stocksnap.io/author/349">Caspe Sparsoe</a> on <a
+                            href="https://stocksnap.io">StockSnap</a>
+                    </div>
+                </div>
+                <div style="grid-area: card3;">
+                    <img src="https://cdn.stocksnap.io/img-thumbs/960w/technology-devices_POMITFCBJZ.jpg" alt="Coder"
+                        class="circle-img">
+                    <h2>Coder</h2>
+                    <p>An example shown here! I love coding, and I don't know how I got the interest of it.</p>
+                    <div class="citation"><a href="https://stocksnap.io/photo/technology-devices-POMITFCBJZ">Photo</a>
+                        by <a href="https://stocksnap.io/author/focastock">FOCA Stock</a> on <a
+                            href="https://stocksnap.io">StockSnap</a>
+                    </div>
+                </div>
+            </div>
+            <div class="header-links">
+                <a href="links/index.html" target="_blank" rel="noopener noreferrer">View More About Me</a>
+            </div>
+        </section>
+        <section class="card" style="background: var(--lake-300); border-radius: 24px; margin-top: 8px;">
+            <h1>Commited to Creating A Useful Service</h1>
+            <p>At Bluebird, we want everyone to be successful. From technology to surpasing expectiations, including
+                when we enter the retail economy in the future, we want everyone to feel part of our journey.</p>
+            <div class="header-links primary" style="justify-content: left;">
+                <a href="timeline">View My Timeline</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-left footer-items">
+            <img style="height: 80px; background: var(--neutral-50); border-radius: 50%;" src="images/bluebird_2027.png"
+                alt="Bluebird Logo">
+            <p>© 2026 Bluebird</p>
+            <p>Bluebird, The Collaborative Learning Project, Bluebird, Bluebird Browser, PulseWrite, and the blend
+                are created by Bluebird</p>
+        </div>
+        <div class="footer-middle footer-items">
+            <b>Links</b>
+            <div class="footer-links">
+                <a href="the-blend/index.html">the blend</a>
+                <a href="collaborative-learning-project/index.html">The Collaborative Learning Project</a>
+            </div>
+        </div>
+        <div class="footer-right footer-items"></div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="accounts/databaseInfo.js"></script>
+</body>
+
+</html>

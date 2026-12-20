@@ -51,7 +51,7 @@ document.getElementById('user-section').addEventListener('submit', async (event)
 });
 
 async function executeLogin() {
-    submitBtn.innerHTML = `<svg viewBox="25 25 50 50" class="spinner"><circle r="20" cy="50" cx="50"></circle></svg>  Log In`
+    submitBtn.innerHTML = `<svg viewBox="25 25 50 50" class="spinner"><circle r="20" cy="50" cx="50"></circle></svg>`
     const loginValue = loginInput.value.trim();
     const password = passwordInput.value;
 
@@ -143,8 +143,7 @@ function setUpContinueWithUser(data) {
 
     document.body.querySelector('.continue-with-alert button.submit-btn').onclick = () => {
         window.parent.postMessage({ postedFrom: "bluebird-login_sQr7k5zjs1NxQ9Qad61SMKsN2", email: data.email, data });
-        window.close();
-        window.history.back();
+        redirectBack();
     }
 }
 
@@ -161,10 +160,11 @@ function logInAnimation(data) {
         </div>
     </div>
     <img src="../../images/hi_waving.gif" alt="Waving">
-
-    <svg viewBox="25 25 50 50" class="spinner" id="animator-loader">
-				<circle r="20" cy="50" cx="50"></circle>
-	</svg>
+    <div id="animator-loader">
+        <svg viewBox="25 25 50 50" class="spinner">
+			<circle r="20" cy="50" cx="50"></circle>
+	    </svg>
+    </div>
     `
 
     div.classList.add('login-animator');
@@ -180,9 +180,9 @@ function logInAnimation(data) {
 }
 
 function redirectBack() {
-    if (params.get('redirectUrl')) {
+    if (params.get('redirect')) {
         const a = document.createElement('a');
-        a.href = params.get('redirectUrl');
+        a.href = params.get('redirect');
         document.body.appendChild(a);
         a.click();
     } else if (window.navigation && window.navigation.canGoBack()) {

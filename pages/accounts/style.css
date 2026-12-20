@@ -174,6 +174,12 @@ a {
     --brand-tertiary: var(--teal-500);
 
 
+    /* Other Accents */
+    --terracotta-900: #8C4F3D;
+    --terracotta-700: #A9654D;
+    --terracotta-500: #C97D5F;
+    --terracotta-300: #E0AA95;
+    --terracotta-100: #F8E7DF;
 
     /* ==================================================
        STATUS COLORS
@@ -237,10 +243,10 @@ a {
 .wrapper {
     min-height: 100dvh;
     min-width: 100%;
-    display: grid;
+    display: flex;
     grid-template-columns: 1fr 0.7fr;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     scroll-snap-align: center;
     position: sticky;
     top: 0;
@@ -266,11 +272,15 @@ a {
 }
 
 .container {
-    padding: 45px 22px;
+    padding: 30px 22px;
     outline: 1px solid var(--scheme-9);
-    background: linear-gradient(to right, var(--container-bg) 90%, transparent);
+    background: color-mix(in srgb, var(--container-bg) 70%, transparent);
+    backdrop-filter: blur(20px);
     border-radius: 0;
-    height: calc(100dvh - 90px);
+    height: calc(80dvh - 90px);
+    width: 100vh;
+    max-width: 600px;
+    border-radius: 30px;
     overflow: auto;
     transition: width 0.4s;
     display: flex;
@@ -284,7 +294,7 @@ a {
 }
 
 .container-content {
-    width: 70%;
+    width: 80%;
     text-align: center;
 }
 
@@ -310,6 +320,13 @@ a {
         display: flex;
         flex-direction: column;
         gap: 10px;
+
+        button:active {
+            scale: 0.99;
+            outline-color: var(--terracotta-900);
+            border: 1px solid var(--terracotta-500);
+            /* Come back */
+        }
 
         .cancel-btn {
             background: none;
@@ -522,7 +539,8 @@ input:user-invalid {
         padding: 12px 20px;
         text-decoration: underline;
 
-        &:hover {
+        &:hover,
+        &:focus-within {
             background: var(--river-300);
             border-radius: 30px;
             border: 1px solid var(--river-900);
@@ -531,7 +549,20 @@ input:user-invalid {
             text-decoration: none;
             color: var(--neutral-950);
         }
+
+        &:active {
+            scale: 0.98;
+            outline-color: var(--terracotta-900);
+            border: 1px solid var(--terracotta-500);
+        }
     }
+}
+
+.button-cont button:focus-within,
+.submit-btn:focus-within {
+    outline-offset: 3px;
+    outline: 2px solid var(--terracotta-900);
+    background: var(--river-300);
 }
 
 .submit-btn {
@@ -574,6 +605,7 @@ input:user-invalid {
 
 .submit-btn:active {
     outline: 2px solid var(--lake-300);
+    scale: 0.98;
 }
 
 .submit-btn.loading {
