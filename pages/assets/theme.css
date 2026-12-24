@@ -1,0 +1,191 @@
+:root {
+   --nav-padding: 15px;
+
+   /* ==================================================
+       PRIMARY BRAND: RIVER
+       Use for:
+       - Main brand color
+       - Primary buttons
+       - Headers and navigation
+       - Links and key interactive elements
+       - Charts/graphs primary data series
+       ================================================== */
+   --river-900: #264D63;
+   --river-700: #3F6F89;
+   --river-500: #5B8FA8;
+   --river-300: #86B4C7;
+   --river-100: #D7EAF1;
+
+
+
+   /* ==================================================
+       SECONDARY BRAND: LAKE
+       Use for:
+       - Supporting UI elements
+       - Secondary buttons
+       - Info cards and callouts
+       - Alternate chart series
+       - Background accents
+       ================================================== */
+   --lake-900: #2E6785;
+   --lake-700: #4C89A9;
+   --lake-500: #6DA9C8;
+   --lake-300: #A1CCE0;
+   --lake-100: #E2F2F8;
+
+
+
+   /* ==================================================
+       NATURE / GROWTH: SAGE
+       Use for:
+       - Success states
+       - Sustainability themes
+       - Positive KPIs and metrics
+       - Growth indicators
+       - Tertiary backgrounds
+       ================================================== */
+   --sage-900: #526A56;
+   --sage-700: #67836B;
+   --sage-500: #7A9E7E;
+   --sage-300: #A5C0A8;
+   --sage-100: #E6F0E6;
+
+
+
+   /* ==================================================
+       SUPPORTING ACCENT: TEAL
+       Use for:
+       - Feature highlights
+       - Informational badges
+       - Hover states
+       - Section dividers
+       - Decorative accents
+       ================================================== */
+   --teal-900: #3F6E69;
+   --teal-700: #4E837D;
+   --teal-500: #5C948D;
+   --teal-300: #8BB8B2;
+   --teal-100: #DDF0EE;
+
+
+
+   /* ==================================================
+       EMPHASIS / ATTENTION: GOLD
+       Use for:
+       - CTAs and featured content
+       - Awards, achievements, milestones
+       - Warning-adjacent highlights
+       - Premium features
+       - Important data callouts
+       ================================================== */
+   --gold-900: #8E7030;
+   --gold-700: #B08F44;
+   --gold-500: #D9B65D;
+   --gold-300: #E8CF8A;
+   --gold-100: #F8F2DB;
+
+
+
+   /* ==================================================
+       NEUTRALS
+       Use for:
+       - Typography
+       - Borders
+       - Backgrounds
+       - Layout structure
+       - Disabled states
+       ================================================== */
+   --neutral-950: #111315;
+   --neutral-900: #1B1D1F;
+   --neutral-800: #2C3033;
+   --neutral-700: #444A4E;
+   --neutral-500: #778086;
+   --neutral-300: #B9C0C5;
+   --neutral-100: #EEF1F3;
+   --neutral-50: #F8FAFB;
+
+
+
+   /* ==================================================
+       SURFACE BACKGROUNDS
+       ================================================== */
+   --bg-primary: #F8FAFB;
+   /* Main page background */
+   --bg-secondary: var(--river-100);
+   /* Cards, panels */
+   --bg-tertiary: #E6F0E6;
+   /* Highlighted sections */
+
+
+   /* ==================================================
+       TYPOGRAPHY
+       ================================================== */
+   --text-primary: #111315;
+   /* Main content */
+   --text-secondary: #444A4E;
+   /* Supporting text */
+   --text-muted: #778086;
+   /* Captions, metadata */
+   --text-inverse: #FFFFFF;
+   /* Text on dark backgrounds */
+
+
+
+   /* ==================================================
+       SEMANTIC BRAND TOKENS
+       Always use these first before directly using
+       palette colors in components.
+       ================================================== */
+   --brand-primary: var(--river-500);
+   --brand-secondary: var(--sage-500);
+   --brand-accent: var(--gold-500);
+   --brand-tertiary: var(--teal-500);
+
+
+
+   /* ==================================================
+       STATUS COLORS
+       ================================================== */
+   --success: #679E6B;
+   /* Success messages */
+   --info: #5B8FA8;
+   /* Information states */
+   --warning: #D9B65D;
+   /* Warning states */
+   --danger: #B35D5D;
+   /* Errors/destructive actions */
+
+
+
+   /* ==================================================
+       GRADIENTS
+       ================================================== */
+
+   /* Brand / Hero sections */
+   --gradient-river:
+      linear-gradient(135deg,
+         #3F6F89 0%,
+         #5B8FA8 50%,
+         #86B4C7 100%);
+
+   /* Growth / Success / Sustainability */
+   --gradient-growth:
+      linear-gradient(135deg,
+         #67836B 0%,
+         #7A9E7E 50%,
+         #A5C0A8 100%);
+
+   /* Nature / Product Features */
+   --gradient-nature:
+      linear-gradient(135deg,
+         #3F6E69 0%,
+         #5C948D 50%,
+         #8BB8B2 100%);
+
+   /* Premium / Future / Highlight Sections */
+   --gradient-horizon:
+      linear-gradient(135deg,
+         #5B8FA8 0%,
+         #7A9E7E 50%,
+         #D9B65D 100%);
+}

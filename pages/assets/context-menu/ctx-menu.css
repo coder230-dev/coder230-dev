@@ -1,0 +1,69 @@
+.context-menu-backdrop {
+    background: color-mix(in srgb, var(--river-500), transparent 70%);
+}
+
+.context-menu,
+.context-submenu {
+    background: var(--river-100);
+    padding: 12px 10px;
+    border-radius: 10px;
+    opacity: 0;
+    scale: 0.95;
+    min-width: 200px;
+    position: relative;
+    outline: 1px solid var(--river-700);
+}
+
+.context-submenu {
+    background: var(--lake-100);
+}
+
+.context-menu-category {
+    color: var(--neutral-500);
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--river-700);
+}
+
+.submenu-chevron {
+    position: absolute;
+    right: 20px;
+
+    i {
+        font-size: 1.5rem !important;
+    }
+}
+
+.context-menu {
+    min-width: 400px;
+}
+
+.context-menu-item {
+    padding: 12px 8px;
+    border-radius: 10px;
+    cursor: default !important;
+    position: relative;
+    font-family: "Plus Jakarta Sans";
+
+    &:hover {
+        background: var(--lake-300);
+    }
+}
+
+.context-menu.open,
+.context-submenu.open {
+    opacity: 1;
+    scale: 1;
+    transition: 0.2s;
+}
+
+.context-menu-item:has(.account-context-section),
+.context-menu-item:has(div) {
+    padding: 0;
+
+    &:hover {
+        background: transparent;
+    }
+}
+
+@media (max-width: 700px) {}

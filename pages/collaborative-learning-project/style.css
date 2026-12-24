@@ -1,0 +1,511 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap');
+
+body {
+    font-family: "Prompt";
+    background: var(--paper-800);
+    color: var(--text-primary);
+}
+
+button,
+a {
+    font-size: "Libre Baskerville";
+}
+
+:root {
+
+    /* =================================
+       ORANGE
+       Community • Encouragement • Action
+       Use for:
+       - Primary buttons
+       - Calls to action
+       - Important links
+       - "Get Help" actions
+       ================================= */
+
+    --orange-800: #B84A28;
+    --orange-600: #D65F38;
+    --orange-400: #E76F51;
+    --orange-200: #F6C5B8;
+
+    /* =================================
+       GOLD
+       Success • Achievement • Future
+       Use for:
+       - Milestones
+       - Awards
+       - Highlight cards
+       - Progress indicators
+       ================================= */
+
+    --gold-800: #A87917;
+    --gold-600: #D19825;
+    --gold-400: #E9B949;
+    --gold-200: #F7E3A5;
+
+    /* =================================
+       SAGE GREEN
+       Growth • Learning • Improvement
+       Use for:
+       - Study resources
+       - Completed subjects
+       - Positive feedback
+       - Helpful tips
+       ================================= */
+
+    --sage-800: #557159;
+    --sage-600: #698A6D;
+    --sage-400: #7A9E7E;
+    --sage-200: #C8D8C9;
+
+    /* =================================
+       NAVY
+       Trust • Academics • Reliability
+       Use for:
+       - Navigation
+       - Headings
+       - Footer
+       - Professional elements
+       ================================= */
+
+    --navy-800: #182739;
+    --navy-600: #243447;
+    --navy-400: #425568;
+    --navy-200: #BFC8D1;
+
+    /* =================================
+       TEAL
+       Guidance • Mentorship • Support
+       Use for:
+       - Help sections
+       - Contact cards
+       - Tutoring requests
+       - Mentorship resources
+       ================================= */
+
+    --teal-800: #2A6F6A;
+    --teal-600: #388A84;
+    --teal-400: #4FA8A0;
+    --teal-200: #B8E0DB;
+
+    /* =================================
+       PURPLE
+       Knowledge • Curiosity • Thinking
+       Use for:
+       - Flashcards
+       - Learning pathways
+       - Educational content
+       - Learning tools
+       ================================= */
+
+    --purple-800: #564470;
+    --purple-600: #70579A;
+    --purple-400: #9370DB;
+    --purple-200: #D7C8F3;
+
+    /* =================================
+       PAPER
+       Backgrounds • Reading
+       Use for:
+       - Main site background
+       - Learning pages
+       - Cards
+       ================================= */
+
+    --paper-800: #E7E1D8;
+    --paper-600: #F2ECE4;
+    --paper-400: #FFFDF8;
+    --paper-200: #FFFFFF;
+
+    /* =================================
+       TEXT
+       ================================= */
+
+    --text-primary: #2D2926;
+    --text-secondary: #645E57;
+    --text-muted: #948C84;
+
+
+    /* =================================
+       LEARNING JOURNEY
+       Purple → Teal → Sage
+       Flashcards, courses, resource hubs
+       ================================= */
+
+    --gradient-learning:
+        linear-gradient(135deg,
+            var(--purple-600) 0%,
+            var(--teal-600) 50%,
+            var(--sage-600) 100%);
+
+    /* =================================
+       STUDENT SUCCESS
+       Sage → Gold
+       Achievements, progress, completion
+       ================================= */
+
+    --gradient-success:
+        linear-gradient(135deg,
+            var(--sage-600) 0%,
+            var(--gold-400) 100%);
+
+    /* =================================
+       COMMUNITY IMPACT
+       Orange → Gold → Sage
+       Volunteering, mentorship, engagement
+       ================================= */
+
+    --gradient-community:
+        linear-gradient(135deg,
+            var(--orange-400) 0%,
+            var(--gold-400) 50%,
+            var(--sage-400) 100%);
+
+    /* =================================
+       TRUST & GUIDANCE
+       Navy → Teal
+       Hero sections, navigation, support
+       ================================= */
+
+    --gradient-guidance:
+        linear-gradient(135deg,
+            var(--navy-800) 0%,
+            var(--navy-400) 40%,
+            var(--teal-400) 100%);
+
+}
+
+nav .main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 3px !important;
+    padding: 8px 12px;
+
+    button,
+    a {
+        background: none;
+        color: var(--text-primary);
+        text-decoration: none;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-family: "DM Sans";
+    }
+
+    button:hover,
+    button:focus-within,
+    a:hover,
+    a:focus-within {
+        background: var(--orange-200);
+        outline: 1px solid var(--orange-600);
+        transform: translateY(-2px);
+        transition: transform 0.3s, outline 0.3s;
+    }
+}
+
+.context-menu,
+.context-submenu {
+    background: color-mix(var(--orange-200), white) !important;
+
+    & .context-menu-item:hover {
+        background: var(--orange-200);
+    }
+}
+
+#account-chip {
+    background: var(--purple-600);
+    color: var(--text-inverse);
+
+    b {
+        color: var(--orange-200);
+    }
+
+    &:focus-within,
+    &:hover {
+        outline-color: var(--purple-400);
+    }
+
+    &:hover {
+        background: var(--purple-400);
+    }
+}
+
+.ctp-animated-motto {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+    font-size: clamp(0.75rem, 4.5vw, 4rem);
+    font-family: "Libre Baskerville" !important;
+}
+
+.typewriter-line {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    animation: typewriter-reveal 2.2s steps(34, end) forwards;
+}
+
+.typewriter-line::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    border-right: 2px solid currentColor;
+    transform: translateX(-2px);
+    animation:
+        typewriter-cursor 2.2s steps(34, end) forwards,
+        blinkTextCursor 500ms steps(1, end) 4;
+}
+
+.typewriter-line:nth-child(2) {
+    animation-delay: 2.4s;
+    animation-duration: 1.6s;
+    animation-timing-function: steps(24, end);
+}
+
+.typewriter-line:nth-child(2)::after {
+    animation-delay: 2.4s, 2.4s;
+    animation-duration: 1.6s, 500ms;
+    animation-iteration-count: 1, 4;
+    animation-timing-function: steps(24, end), steps(1, end);
+}
+
+@keyframes typewriter-reveal {
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes typewriter-cursor {
+    to {
+        left: 100%;
+    }
+}
+
+@keyframes blinkTextCursor {
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typewriter-line {
+        clip-path: none;
+        animation: none;
+    }
+
+    .typewriter-line::after {
+        display: none;
+        animation: none;
+    }
+}
+
+#header-card-cont {
+    min-height: calc(100vh - 63px);
+}
+
+.header-links {
+
+    button:hover,
+    button:focus-within,
+    button.clp:hover,
+    button.clp:focus-within,
+    a:hover,
+    a:focus-within {
+        outline: 2px solid var(--orange-800);
+        outline-offset: 3px;
+    }
+}
+
+.card {
+    padding: 20px;
+    margin-top: 8px;
+
+    .card-links {
+        margin-top: 20px;
+    }
+
+    h1 {
+        font-family: "Libre Baskerville";
+    }
+}
+
+.card.section-width-cover {
+    background: var(--gold-200);
+    margin-left: -12px;
+    width: calc(100% - 16px);
+    border-radius: 0;
+}
+
+.step-card {
+    background: var(--paper-600);
+    padding: 16px;
+    border-radius: 15px;
+
+    h1 {
+        border: 2px solid var(--gold-800);
+        color: var(--orange-800);
+        width: fit-content;
+        padding: 20px;
+        border-radius: 50%;
+    }
+
+    h2 {
+        font-family: "Libre Baskerville";
+    }
+}
+
+/* Collaborative Learning Project Primary Buttons */
+
+button.clp,
+a.clp,
+div.clp {
+    all: unset;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 99999px;
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: 640;
+    letter-spacing: -0.06em;
+    background-color: transparent;
+    font-family: "Outfit";
+    overflow: hidden;
+    color: var(--text-primary) !important;
+    text-decoration: none;
+}
+
+button.clp,
+a.clp {
+    cursor: pointer;
+}
+
+.header-links>a.clp,
+.header-links>a.clp:hover,
+.header-links>a.clp:focus-visible {
+    background-color: transparent;
+}
+
+.clp .button-bg {
+    border-color: var(--gold-400);
+    background-color: var(--gold-400);
+}
+
+.clp .button-inner,
+.clp .button-inner-hover,
+.clp .button-inner-static {
+    pointer-events: none;
+    display: block;
+}
+
+.clp .button-inner {
+    position: relative;
+}
+
+.clp .button-inner-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateY(70%);
+}
+
+.clp .button-bg {
+    overflow: hidden;
+    border-radius: 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scale(1);
+    transition: transform 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.clp .button-bg,
+.clp .button-bg-layer,
+.clp .button-bg-layers {
+    display: block;
+    pointer-events: none;
+}
+
+.clp .button-bg-layers {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    top: -60%;
+    aspect-ratio: 1 / 1;
+    width: max(200%, 10rem);
+}
+
+.clp .button-bg-layer {
+    border-radius: 9999px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scale(0);
+}
+
+.clp .button-bg-layer.-purple {
+    background-color: var(--purple-400);
+}
+
+.clp .button-bg-layer.-turquoise {
+    background-color: var(--teal-400);
+}
+
+.clp .button-bg-layer.-yellow {
+    background-color: var(--gold-400);
+}
+
+.clp:hover .button-inner-static,
+.clp:focus .button-inner-static {
+    opacity: 0;
+    transform: translateY(-70%);
+    transition:
+        transform 1.4s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.3s linear;
+}
+
+.clp:hover .button-inner-hover,
+.clp:focus .button-inner-hover {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        transform 1.4s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.clp:hover .button-bg-layer,
+.clp:focus .button-bg-layer {
+    transition:
+        transform 1.3s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.3s linear;
+}
+
+.clp:hover .button-bg-layer-1,
+.clp:focus .button-bg-layer-1 {
+    transform: scale(1);
+}
+
+.clp:hover .button-bg-layer-2,
+.clp:focus .button-bg-layer-2 {
+    transition-delay: 0.1s;
+    transform: scale(1);
+}
+
+.clp:hover .button-bg-layer-3,
+.clp:focus .button-bg-layer-3 {
+    transition-delay: 0.2s;
+    transform: scale(1);
+}

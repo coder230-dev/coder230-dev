@@ -1,10 +1,129 @@
 const accountChip = document.getElementById('account-chip');
+const pagesScriptUrl = document.currentScript?.src || new URL('/script.js', window.location.origin).href;
+const resolveSiteUrl = path => new URL(path, pagesScriptUrl).href;
+const resolveNavItem = item => item.href ? { ...item, href: resolveSiteUrl(item.href) } : item;
 
-let accountData;
+let accountData = {};
+
+const navExpandMenus = [
+    {
+        trigger: 'Products',
+        image: { src: 'images/bluebird_2027.png', alt: 'Bluebird' },
+        imagePosition: 'left',
+        items: [
+            { label: 'the blend', description: 'Explore the music verse.', href: '/the-blend/' },
+            { label: 'Collaborative Learning Project', description: 'Learning resources and tutoring.', href: '/collaborative-learning-project/' }
+        ],
+        featured: {
+            eyebrow: 'Featured product',
+            label: 'Bluebird Browser',
+            description: 'Explore the next era of Bluebird Browser.',
+            href: 'https://github.com/coder230-dev/bluebird_browser',
+            target: '_blank'
+        }
+    },
+    {
+        trigger: 'Journey',
+        image: { src: 'images/bluebird_2027.png', alt: 'Bluebird' },
+        imagePosition: 'right',
+        items: [
+            { label: 'My Coding Journey', href: '/links/index.html' },
+            { label: 'Timeline', href: '#' }
+        ],
+        featured: {
+            eyebrow: 'My story',
+            label: 'About Me',
+            description: 'Learn more about the person behind Bluebird.',
+            href: 'links/index.html'
+        }
+    },
+    {
+        trigger: 'Support',
+        image: { src: 'images/bluebird_icon_account.png', alt: 'Bluebird account icon' },
+        imagePosition: 'left',
+        items: [
+            { label: 'Create an Account', href: '/accounts/signup/' },
+            { label: 'Reset Account Access', href: '/accounts/reset-access/' }
+        ],
+        featured: {
+            eyebrow: 'Bluebird account',
+            label: 'Sign In',
+            description: 'Access your Bluebird account.',
+            href: 'accounts/login/'
+        }
+    },
+    {
+        trigger: 'About',
+        image: { src: 'images/bluebird_2027.png', alt: 'Bluebird' },
+        imagePosition: 'right',
+        items: [
+            { label: 'Collaborative Learning Project', href: '/collaborative-learning-project/' },
+            { label: 'Bluebird on GitHub', href: 'https://github.com/coder230-dev', target: '_blank' }
+        ],
+        featured: {
+            eyebrow: 'About me',
+            label: 'My Story',
+            description: 'Learn more about my interests and projects.',
+            href: '/links/index.html'
+        }
+    }
+];
+
+const navExpandQuickActions = [
+    { label: 'Sign In', href: '/accounts/login/' },
+    { label: 'Create an Account', href: '/accounts/signup/' },
+    { label: 'Open the blend', href: '/the-blend/' }
+];
 
 document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('header-card-cont') && document.getElementById('content-cards')) {
         loadHeaderCards();
+    }
+
+    const navigation = document.querySelector('#main-navbar');
+    const mobileNavigation = navigation?.querySelector('.mobile-navigation');
+    const mobileNavigationBreakpoint = window.matchMedia('(max-width: 700px)');
+    const syncMobileNavigation = () => {
+        mobileNavigation?.toggleAttribute('open', !mobileNavigationBreakpoint.matches);
+    };
+    syncMobileNavigation();
+    mobileNavigationBreakpoint.addEventListener('change', syncMobileNavigation);
+
+    const hasNavExpandTriggers = navigation && Array.from(navigation.querySelectorAll('.nav-drop'))
+        .some(trigger => ['Products', 'Journey', 'Support', 'About'].includes(
+            trigger.textContent.replace(/stat_minus_1/g, '').trim()
+        ));
+    if (hasNavExpandTriggers) {
+        const searchTrigger = Array.from(navigation.querySelectorAll('.main-navigation button'))
+            .find(button => button.querySelector('.material-symbols-rounded')?.textContent.trim() === 'search');
+        const menus = navExpandMenus.map(menu => ({
+            ...menu,
+            image: menu.image
+                ? typeof menu.image === 'string'
+                    ? resolveSiteUrl(menu.image)
+                    : { ...menu.image, src: resolveSiteUrl(menu.image.src) }
+                : menu.image,
+            items: (menu.items || []).map(resolveNavItem),
+            featured: menu.featured ? resolveNavItem(menu.featured) : menu.featured
+        }));
+        const initializeNavExpand = () => {
+            window.initNavExpand({
+                navigation,
+                menus,
+                quickActions: navExpandQuickActions.map(resolveNavItem),
+                searchUrl: `${new URL('/search/', pagesScriptUrl).href}?q={query}`,
+                searchTrigger,
+                delay: 500
+            });
+        };
+        if (typeof window.initNavExpand === 'function') {
+            initializeNavExpand();
+        } else {
+            const navExpandScript = document.createElement('script');
+            navExpandScript.src = new URL('/assets/nav-expand/nav-expand.js', pagesScriptUrl).href;
+            navExpandScript.onload = initializeNavExpand;
+            document.head.appendChild(navExpandScript);
+        }
     }
 
     // Scroll Observer
@@ -23,7 +142,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const target = document.querySelector('#header-card-cont');
-    observer.observe(target);
+    if (target) {
+        observer.observe(target);
+    }
 
     setUpAccount();
 });
@@ -31,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
 accountChip.addEventListener('click', () => {
     let menuItems = []
 
-    if (accountData.data.session) {
+    if (accountData?.data?.session) {
         menuItems = [{
             innerHtml: `<div class="loggedInHeader account-context-section">
                 ${accountData.data.session.user.email}
@@ -54,8 +175,10 @@ accountChip.addEventListener('click', () => {
             icType: 'GF',
             icon: `manage_accounts`,
             submenu: [
-                { name: 'Account Settings' },
-                { name: 'Test' },
+                { name: 'Account Settings', category: 'Your Account', icon: "settings" },
+                { name: 'Subscriptions', icType: 'GF', category: 'Your Account', icon: "subscriptions" },
+                { name: 'Manage Apps', icType: 'GF', category: 'Your Account', icon: "apps" },
+                { name: 'Use a Different Account', category: 'Other Accounts', icon: 'group_add' },
             ]
         },
         {
@@ -63,20 +186,47 @@ accountChip.addEventListener('click', () => {
             category: 'More Account Features',
             icType: 'GF',
             icon: 'team_dashboard',
-            function: () => { openLink('accounts/dashboard/?tab=settings') }
+            function: () => { openLink('/accounts/dashboard/?tab=settings') }
+        },
+        {
+            name: 'Suggest Feedback/Report a Bug',
+            category: 'Feedback',
+            icType: 'GF',
+            icon: 'feedback',
+            function: () => { openLink('https://forms.gle/FxpKZ8MZnJ1LqpxBA') }
         },
         {
             name: 'Log Out',
             category: 'Log Out',
             icType: 'GF',
-            icon: 'logout'
+            icon: 'logout',
+            function: () => { openLink('/accounts/logout/logout.html') }
         },
         ]
     } else {
-        menuItems = [{
-            name: 'Sign In to Bluebird'
-        },
-        { name: 'Learn More About Bluebird Accounts' }]
+        menuItems = [
+            {
+                innerHtml: `<div class="login-nudge account-context-section">
+                    <img class="all-in-one-acc-img" src="/images/bluebird_icon_account.png" alt="Bluebird All in One Accounts">
+                    <h3>One Account for Everything!</h3>
+                    <br>
+                    <span>Sign in or create your Bluebird Account today for easy access for our products.</span>
+                </div><hr>`
+            },
+            {
+                name: `Sign In to Bluebird`,
+                icType: 'GF',
+                icon: 'account_circle',
+                className: 'log-in-cont-menu outline-hover',
+                function: () => { openLink('/accounts/login/') }
+            },
+            {
+                name: 'Sign Up',
+                icType: 'GF',
+                icon: 'group_add',
+                function: () => { openLink('/accounts/signup/') }
+            },
+            { name: 'Learn More About Bluebird Accounts', icon: 'person_check' }]
     }
     createContextMenu(menuItems, accountChip, undefined, undefined,)
 })
@@ -94,7 +244,7 @@ const headerCards = [
         header: "the blend",
         content: "The music version of Bluebird. Play music games, ",
         links: [
-            { type: 'link', href: "the-blend/", label: "Open the Music Verse" },
+            { type: 'link', href: "/the-blend/", label: "Open the Music Verse" },
         ],
         bgImgType: 'css',
         bgUrl: 'black',
@@ -204,374 +354,11 @@ function getContrastColor(color) {
         : '#ffffff';
 }
 
-const contextMenuPositionCleanups = new WeakMap();
-
-function createContextMenu(items = [], elementClicked = null, x = 0, y = 0, passThru = {}) {
-    removeContextMenus();
-    setTimeout(function () {
-        elementClicked?.classList.add('hover-force');
-    }, 100)
-
-    setTimeout(() => {
-        const backdrop = document.createElement('div');
-        backdrop.classList.add('context-menu-backdrop');
-        Object.assign(backdrop.style, {
-            width: '100%',
-            height: '100vh',
-            left: '0',
-            top: '0',
-            position: 'fixed',
-            zIndex: '999'
-        });
-        backdrop.onclick = removeContextMenus;
-        backdrop.oncontextmenu = (e) => {
-            e.preventDefault();
-        };
-        document.body.appendChild(backdrop);
-
-        const contextMenu = document.createElement('div');
-        contextMenu.classList.add('context-menu');
-        // ensure menu is positioned fixed so we can place it anywhere on screen
-        contextMenu.style.position = 'fixed';
-        contextMenu.style.zIndex = '1000';
-        document.body.appendChild(contextMenu);
-        const submenuPositioners = new Set();
-
-        // Start hidden to measure size and avoid flicker
-
-        // Build items first so menu has size when we measure
-        const buildItems = (list, parent) => {
-            let currentCategory = null;
-
-            list.forEach(({ icon, icType, name, shortcut, category, innerHtml, submenu, disabled, function: callback, id, className }) => {
-
-                if (category && category !== currentCategory) {
-                    currentCategory = category;
-                    const catDiv = document.createElement('div');
-                    catDiv.classList.add('context-menu-category');
-                    catDiv.innerHTML = `<span>${category}</span>`;
-                    parent.appendChild(catDiv);
-                }
-
-                const item = document.createElement('div');
-                item.classList.add('context-menu-item');
-                if (id) item.id = id;
-                if (className) item.className = className;
-
-                if (!innerHtml) {
-                    if (icType === 'GF') icon = `<i class="material-symbols-rounded">${icon}</i>`;
-                    else if (icType === 'img') icon = `<img src="${icon}">`;
-                    else if (icType === 'FAb') icon = `<i class="fa-brands fa-${icon}"></i>`;
-                    else if (icType === 'FA') icon = `<i class="fa-solid fa-${icon}"></i>`;
-
-                    const leftSpan = document.createElement('span');
-                    leftSpan.innerHTML = `${icon ? `<span class="icon" style="margin-right:6px">${icon}</span>` : ''}${name || ''}`;
-                    item.appendChild(leftSpan);
-                } else {
-                    item.innerHTML = innerHtml;
-                }
-
-                if (submenu) {
-                    const arrow = document.createElement('span');
-                    arrow.innerHTML = '<i class="material-symbols-rounded">chevron_right</i>';
-                    arrow.style.opacity = '0.6';
-                    arrow.style.marginLeft = '8px';
-                    arrow.classList.add('submenu-chevron')
-                    item.appendChild(arrow);
-
-                    if (callback) {
-                        item.onclick = (e) => {
-                            e.preventDefault();
-                            callback?.(passThru);
-                            removeContextMenus();
-                        };
-                    }
-
-                    // Create submenu element appended to body so it can be positioned outside the button
-                    const subMenu = document.createElement('div');
-                    subMenu.classList.add('context-submenu');
-                    subMenu.style.position = 'fixed';
-                    subMenu.style.zIndex = '1001';
-                    document.body.appendChild(subMenu);
-
-                    const submenuBridge = document.createElement('div');
-                    submenuBridge.classList.add('context-submenu-bridge');
-                    Object.assign(submenuBridge.style, {
-                        position: 'fixed',
-                        zIndex: '1000',
-                        background: 'transparent',
-                        pointerEvents: 'none'
-                    });
-                    document.body.appendChild(submenuBridge);
-
-                    // Build submenu items into the submenu element
-                    buildItems(submenu, subMenu);
-
-                    // Position submenu relative to the item on mouseenter
-                    const positionSubmenu = () => {
-                        const itemRect = item.getBoundingClientRect();
-                        const subWidth = subMenu.offsetWidth;
-                        const subHeight = subMenu.offsetHeight;
-                        const vw = window.innerWidth;
-                        const vh = window.innerHeight;
-
-                        // Default: place to the right of the item
-                        let subLeft = itemRect.right;
-                        let subTop = itemRect.top;
-                        let opensLeft = false;
-                        let opensAbove = false;
-
-                        if (subLeft + subWidth > vw) {
-                            const leftPosition = itemRect.left - subWidth;
-                            if (leftPosition >= 0) {
-                                subLeft = leftPosition;
-                                opensLeft = true;
-                            }
-                        }
-
-                        if (subTop + subHeight > vh) {
-                            const abovePosition = itemRect.bottom - subHeight;
-                            if (abovePosition >= 0) {
-                                subTop = abovePosition;
-                                opensAbove = true;
-                            } else {
-                                subTop = itemRect.bottom;
-                            }
-                        }
-
-                        subLeft = Math.max(0, Math.min(subLeft, vw - subWidth));
-                        subTop = Math.max(0, Math.min(subTop, vh - subHeight));
-                        subMenu.style.transformOrigin = `${opensLeft ? subWidth : 0}px ${opensAbove ? subHeight : 0}px`;
-                        subMenu.style.left = `${subLeft}px`;
-                        subMenu.style.top = `${subTop}px`;
-
-                        const subRect = subMenu.getBoundingClientRect();
-                        const sourceX = opensLeft ? itemRect.left + 8 : itemRect.right - 8;
-                        const targetX = opensLeft ? subRect.right - 8 : subRect.left + 8;
-                        const sourceY = (itemRect.top + itemRect.bottom) / 2;
-                        const bridgeLeft = Math.min(sourceX, targetX);
-                        const bridgeTop = Math.min(sourceY, subRect.top);
-                        const bridgeBottom = Math.max(sourceY, subRect.bottom);
-                        const bridgeWidth = Math.max(1, Math.abs(targetX - sourceX));
-                        const bridgeHeight = Math.max(1, bridgeBottom - bridgeTop);
-                        const sourcePoint = `${((sourceX - bridgeLeft) / bridgeWidth) * 100}% ${((sourceY - bridgeTop) / bridgeHeight) * 100}%`;
-                        const targetXPercent = `${((targetX - bridgeLeft) / bridgeWidth) * 100}%`;
-                        const targetTopPercent = `${((subRect.top - bridgeTop) / bridgeHeight) * 100}%`;
-                        const targetBottomPercent = `${((subRect.bottom - bridgeTop) / bridgeHeight) * 100}%`;
-
-                        Object.assign(submenuBridge.style, {
-                            left: `${bridgeLeft}px`,
-                            top: `${bridgeTop}px`,
-                            width: `${bridgeWidth}px`,
-                            height: `${bridgeHeight}px`,
-                            clipPath: `polygon(${sourcePoint}, ${targetXPercent} ${targetTopPercent}, ${targetXPercent} ${targetBottomPercent})`
-                        });
-                    };
-                    submenuPositioners.add(positionSubmenu);
-
-                    let enterTimeout = null;
-                    let leaveTimeout = null;
-                    let closeAnimationTimeout = null;
-                    const keepSubmenuOpen = () => {
-                        clearTimeout(leaveTimeout);
-                        clearTimeout(closeAnimationTimeout);
-                        subMenu.classList.add('open');
-                        subMenu.style.opacity = '1';
-                        subMenu.style.scale = '1';
-                        subMenu.style.pointerEvents = 'auto';
-                        submenuBridge.style.pointerEvents = 'auto';
-                    };
-                    const hideSubmenuSoon = () => {
-                        clearTimeout(leaveTimeout);
-                        leaveTimeout = setTimeout(() => {
-                            if (item.matches(':hover') || subMenu.matches(':hover') || submenuBridge.matches(':hover')) return;
-                            subMenu.style.opacity = '0';
-                            subMenu.style.scale = '0.95';
-                            subMenu.style.pointerEvents = 'none';
-                            submenuBridge.style.pointerEvents = 'none';
-                            closeAnimationTimeout = setTimeout(() => {
-                                subMenu.classList.remove('open');
-                            }, 200);
-                        }, 100);
-                    };
-
-                    item.addEventListener('mouseenter', () => {
-                        requestAnimationFrame(positionSubmenu);
-                        // small delay to avoid accidental opens
-                        clearTimeout(enterTimeout);
-                        clearTimeout(leaveTimeout);
-                        enterTimeout = setTimeout(() => {
-                            positionSubmenu();
-                            keepSubmenuOpen();
-                        }, 50);
-                    });
-
-                    item.addEventListener('mouseleave', () => {
-                        clearTimeout(enterTimeout);
-                        hideSubmenuSoon();
-                    });
-
-                    submenuBridge.addEventListener('mouseenter', () => {
-                        keepSubmenuOpen();
-                    });
-                    submenuBridge.addEventListener('mouseleave', () => {
-                        hideSubmenuSoon();
-                    });
-
-                    // Keep submenu visible while hovering it
-                    subMenu.addEventListener('mouseenter', () => {
-                        clearTimeout(enterTimeout);
-                        keepSubmenuOpen();
-                    });
-                    subMenu.addEventListener('mouseleave', () => {
-                        hideSubmenuSoon();
-                    });
-
-                } else {
-                    if (shortcut) {
-                        const right = document.createElement('span');
-                        right.classList.add('shortcut');
-                        right.textContent = shortcut;
-                        right.style.opacity = '0.6';
-                        item.appendChild(right);
-
-                        const handler = (e) => {
-                            const combo = [];
-                            if (e.ctrlKey || e.metaKey) combo.push('Ctrl');
-                            if (e.altKey) combo.push('Alt');
-                            if (e.shiftKey) combo.push('Shift');
-                            combo.push(e.key.toUpperCase());
-
-                            if (combo.join('+') === shortcut.toUpperCase()) {
-                                e.preventDefault();
-                                callback?.(passThru);
-                                removeContextMenus();
-                            }
-                        };
-
-                        window.addEventListener('keydown', handler);
-                    }
-
-                    item.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        callback?.(passThru);
-                        removeContextMenus();
-                    });
-                }
-
-                if (!disabled) parent.appendChild(item);
-            });
-        };
-
-        // Build the menu items into the contextMenu element
-        buildItems(items, contextMenu);
-
-        const positionMenu = () => {
-            const menuWidth = contextMenu.offsetWidth;
-            const menuHeight = contextMenu.offsetHeight;
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
-            const anchorRect = elementClicked?.getBoundingClientRect();
-            let top = anchorRect ? anchorRect.bottom : y;
-            let left = anchorRect ? anchorRect.left : x;
-
-            let originX = "left";
-            let originY = "top";
-
-            if (left + menuWidth > vw) { left = Math.max(0, vw - menuWidth); originX = "right" }
-            if (top + menuHeight > vh) {
-                const aboveTop = anchorRect ? anchorRect.top - menuHeight : -1;
-                if (aboveTop >= 0) {
-                    top = aboveTop;
-                    originY = "bottom";
-                } else {
-                    top = anchorRect ? anchorRect.bottom : top;
-                    top = Math.max(0, Math.min(top, vh - menuHeight));
-                }
-            }
-
-            if (anchorRect) {
-                const originX = Math.max(0, Math.min(menuWidth, anchorRect.left - left));
-                const originY = top < anchorRect.top ? menuHeight : 0;
-                contextMenu.style.transformOrigin = `${originX}px ${originY}px`;
-            } else {
-                contextMenu.style.transformOrigin = `${originX} ${originY}`;
-            }
-            contextMenu.style.top = `${Math.max(0, top)}px`;
-            contextMenu.style.left = `${Math.max(0, left)}px`;
-            contextMenu.classList.add('open');
-            submenuPositioners.forEach(positionSubmenu => positionSubmenu());
-        };
-
-        let positionFrame = null;
-        const schedulePosition = () => {
-            if (positionFrame !== null) return;
-            positionFrame = requestAnimationFrame(() => {
-                positionFrame = null;
-                positionMenu();
-            });
-        };
-        const resizeObserver = new ResizeObserver(schedulePosition);
-        if (elementClicked) resizeObserver.observe(elementClicked);
-        resizeObserver.observe(contextMenu);
-        window.addEventListener('resize', schedulePosition);
-        document.addEventListener('scroll', schedulePosition, true);
-        window.visualViewport?.addEventListener('resize', schedulePosition);
-        window.visualViewport?.addEventListener('scroll', schedulePosition);
-
-        contextMenuPositionCleanups.set(contextMenu, () => {
-            resizeObserver.disconnect();
-            window.removeEventListener('resize', schedulePosition);
-            document.removeEventListener('scroll', schedulePosition, true);
-            window.visualViewport?.removeEventListener('resize', schedulePosition);
-            window.visualViewport?.removeEventListener('scroll', schedulePosition);
-            if (positionFrame !== null) cancelAnimationFrame(positionFrame);
-        });
-
-        // Position before opening to avoid a visible jump.
-        schedulePosition();
-
-        document.querySelector('.context-menu-item')?.focus();
-        return contextMenu;
-    }, 50);
-}
-
-function removeContextMenus() {
-    const menus = document.querySelectorAll('.context-menu, .context-submenu, .context-submenu-bridge');
-
-    menus.forEach(menu => {
-        if (menu.classList.contains('context-submenu-bridge')) {
-            menu.remove();
-            return;
-        }
-
-        contextMenuPositionCleanups.get(menu)?.();
-        contextMenuPositionCleanups.delete(menu);
-
-        // Force reflow so reverse animation always plays
-        menu.style.opacity = '0';
-
-        setTimeout(() => {
-            menu.remove();
-        }, 400)
-    });
-
-    // Remove hover-force safely
-    const hover = document.querySelector('.hover-force');
-    if (hover) hover.classList.remove('hover-force');
-
-    // Remove backdrop immediately (or animate it too if you want)
-    document.querySelectorAll('.context-menu-backdrop').forEach(b => b.remove());
-
-    // Remove listeners
-    document.removeEventListener('click', removeContextMenus);
-}
-
 async function setUpAccount() {
     accountData = await supabaseClient.auth.getSession();
     console.log(accountData)
 
-    if (accountData) {
+    if (accountData.data.session) {
         accountChip.innerHTML = `
         <div class="my-acc-no-login">
             <b>Hi ${accountData.data.session.user.user_metadata.full_name}</b><br>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#EEF1F3">
+    <title>Page Not Found - Bluebird</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/assets/theme.css">
+    <style>
+        body {
+            display: grid;
+            min-height: 100vh;
+            place-items: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--river-300) 30%, transparent), transparent 34rem),
+                var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .not-found-card {
+            box-sizing: border-box;
+            width: min(620px, 100%);
+            padding: clamp(28px, 6vw, 56px);
+            border: 1px solid color-mix(in srgb, var(--river-900) 14%, transparent);
+            border-radius: 28px;
+            background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
+            box-shadow: 0 24px 70px rgb(38 77 99 / 14%);
+        }
+
+        .not-found-brand {
+            margin: 0 0 26px;
+            color: var(--river-900);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .not-found-code {
+            margin: 0;
+            color: var(--river-500);
+            font-size: clamp(5rem, 18vw, 9rem);
+            font-weight: 800;
+            letter-spacing: -0.09em;
+            line-height: 0.9;
+        }
+
+        .not-found-card h1 {
+            margin: 24px 0 12px;
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            line-height: 1.15;
+        }
+
+        .not-found-description {
+            max-width: 42ch;
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+
+        .not-found-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .not-found-actions a,
+        .not-found-actions button {
+            min-height: 46px;
+            padding: 0 18px;
+            border: 1px solid var(--river-900);
+            border-radius: 999px;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .not-found-home {
+            display: inline-flex;
+            align-items: center;
+            background: var(--river-900);
+            color: var(--text-inverse);
+        }
+
+        .not-found-cancel {
+            background: transparent;
+            color: var(--river-900);
+        }
+
+        .not-found-actions a:focus-visible,
+        .not-found-actions button:focus-visible {
+            outline: 3px solid var(--gold-500);
+            outline-offset: 3px;
+        }
+
+        .not-found-status {
+            min-height: 1.5em;
+            margin: 18px 0 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="not-found-card" aria-labelledby="not-found-title">
+        <p class="not-found-brand">Bluebird</p>
+        <p class="not-found-code" aria-hidden="true">404</p>
+        <h1 id="not-found-title">We couldn't find that page.</h1>
+        <p class="not-found-description">
+            The page may have moved, or the address may be incorrect. You can head back home now.
+        </p>
+        <div class="not-found-actions">
+            <a class="not-found-home" href="/">Back to Bluebird</a>
+            <button class="not-found-cancel" id="cancel-redirect" type="button">Stay here</button>
+        </div>
+        <p class="not-found-status" id="redirect-status" role="status" aria-live="polite">
+            Returning to the home page in 8 seconds.
+        </p>
+    </main>
+
+    <script>
+        const redirectStatus = document.getElementById('redirect-status');
+        const redirectTimer = window.setTimeout(() => {
+            window.location.replace('/');
+        }, 8000);
+
+        document.getElementById('cancel-redirect').addEventListener('click', () => {
+            window.clearTimeout(redirectTimer);
+            redirectStatus.textContent = 'Automatic redirect cancelled.';
+        });
+    </script>
+</body>
+
+</html>

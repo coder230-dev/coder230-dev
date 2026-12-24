@@ -11,198 +11,6 @@ body {
     min-height: 100dvh;
 }
 
-:root {
-    --nav-padding: 15px;
-
-    /* ==================================================
-       PRIMARY BRAND: RIVER
-       Use for:
-       - Main brand color
-       - Primary buttons
-       - Headers and navigation
-       - Links and key interactive elements
-       - Charts/graphs primary data series
-       ================================================== */
-    --river-900: #264D63;
-    --river-700: #3F6F89;
-    --river-500: #5B8FA8;
-    --river-300: #86B4C7;
-    --river-100: #D7EAF1;
-
-
-
-    /* ==================================================
-       SECONDARY BRAND: LAKE
-       Use for:
-       - Supporting UI elements
-       - Secondary buttons
-       - Info cards and callouts
-       - Alternate chart series
-       - Background accents
-       ================================================== */
-    --lake-900: #2E6785;
-    --lake-700: #4C89A9;
-    --lake-500: #6DA9C8;
-    --lake-300: #A1CCE0;
-    --lake-100: #E2F2F8;
-
-
-
-    /* ==================================================
-       NATURE / GROWTH: SAGE
-       Use for:
-       - Success states
-       - Sustainability themes
-       - Positive KPIs and metrics
-       - Growth indicators
-       - Tertiary backgrounds
-       ================================================== */
-    --sage-900: #526A56;
-    --sage-700: #67836B;
-    --sage-500: #7A9E7E;
-    --sage-300: #A5C0A8;
-    --sage-100: #E6F0E6;
-
-
-
-    /* ==================================================
-       SUPPORTING ACCENT: TEAL
-       Use for:
-       - Feature highlights
-       - Informational badges
-       - Hover states
-       - Section dividers
-       - Decorative accents
-       ================================================== */
-    --teal-900: #3F6E69;
-    --teal-700: #4E837D;
-    --teal-500: #5C948D;
-    --teal-300: #8BB8B2;
-    --teal-100: #DDF0EE;
-
-
-
-    /* ==================================================
-       EMPHASIS / ATTENTION: GOLD
-       Use for:
-       - CTAs and featured content
-       - Awards, achievements, milestones
-       - Warning-adjacent highlights
-       - Premium features
-       - Important data callouts
-       ================================================== */
-    --gold-900: #8E7030;
-    --gold-700: #B08F44;
-    --gold-500: #D9B65D;
-    --gold-300: #E8CF8A;
-    --gold-100: #F8F2DB;
-
-
-
-    /* ==================================================
-       NEUTRALS
-       Use for:
-       - Typography
-       - Borders
-       - Backgrounds
-       - Layout structure
-       - Disabled states
-       ================================================== */
-    --neutral-950: #111315;
-    --neutral-900: #1B1D1F;
-    --neutral-800: #2C3033;
-    --neutral-700: #444A4E;
-    --neutral-500: #778086;
-    --neutral-300: #B9C0C5;
-    --neutral-100: #EEF1F3;
-    --neutral-50: #F8FAFB;
-
-
-
-    /* ==================================================
-       SURFACE BACKGROUNDS
-       ================================================== */
-    --bg-primary: #F8FAFB;
-    /* Main page background */
-    --bg-secondary: #EEF1F3;
-    /* Cards, panels */
-    --bg-tertiary: #E6F0E6;
-    /* Highlighted sections */
-
-
-    /* ==================================================
-       TYPOGRAPHY
-       ================================================== */
-    --text-primary: #111315;
-    /* Main content */
-    --text-secondary: #444A4E;
-    /* Supporting text */
-    --text-muted: #778086;
-    /* Captions, metadata */
-    --text-inverse: #FFFFFF;
-    /* Text on dark backgrounds */
-
-
-
-    /* ==================================================
-       SEMANTIC BRAND TOKENS
-       Always use these first before directly using
-       palette colors in components.
-       ================================================== */
-    --brand-primary: var(--river-500);
-    --brand-secondary: var(--sage-500);
-    --brand-accent: var(--gold-500);
-    --brand-tertiary: var(--teal-500);
-
-
-
-    /* ==================================================
-       STATUS COLORS
-       ================================================== */
-    --success: #679E6B;
-    /* Success messages */
-    --info: #5B8FA8;
-    /* Information states */
-    --warning: #D9B65D;
-    /* Warning states */
-    --danger: #B35D5D;
-    /* Errors/destructive actions */
-
-
-
-    /* ==================================================
-       GRADIENTS
-       ================================================== */
-
-    /* Brand / Hero sections */
-    --gradient-river:
-        linear-gradient(135deg,
-            #3F6F89 0%,
-            #5B8FA8 50%,
-            #86B4C7 100%);
-
-    /* Growth / Success / Sustainability */
-    --gradient-growth:
-        linear-gradient(135deg,
-            #67836B 0%,
-            #7A9E7E 50%,
-            #A5C0A8 100%);
-
-    /* Nature / Product Features */
-    --gradient-nature:
-        linear-gradient(135deg,
-            #3F6E69 0%,
-            #5C948D 50%,
-            #8BB8B2 100%);
-
-    /* Premium / Future / Highlight Sections */
-    --gradient-horizon:
-        linear-gradient(135deg,
-            #5B8FA8 0%,
-            #7A9E7E 50%,
-            #D9B65D 100%);
-}
-
 nav#main-navbar {
     padding: 6px var(--nav-padding);
     display: grid;
@@ -233,6 +41,13 @@ nav#main-navbar {
 
     img {
         height: 45px;
+    }
+}
+
+.img-nav {
+    a {
+        color: var(--text-primary);
+        text-decoration: none;
     }
 }
 
@@ -267,6 +82,7 @@ nav#main-navbar.bg {
     font-family: "Plus Jakarta Sans";
     grid-template-columns: auto 1fr;
     min-width: 240px;
+    cursor: pointer;
 
     b {
         font-size: 1.2rem;
@@ -320,12 +136,17 @@ nav#main-navbar.bg {
         outline: 2px solid transparent;
         border-radius: 40px;
         font-size: 1em;
+
+        &.popup-active {
+            background: var(--river-300) !important;
+            outline: none !important;
+        }
     }
 
     button:hover,
-    button:focus,
+    button:focus-visible,
     a:hover,
-    a:focus-within {
+    a:focus-visible {
         outline: 2px solid var(--river-900);
         outline-offset: 3px;
         background: rgba(128, 128, 128, 0.134);
@@ -550,61 +371,59 @@ main {
     }
 }
 
-.context-menu-backdrop {
-    background: color-mix(in srgb, var(--river-500), transparent 70%);
-}
+.login-nudge {
+    border-radius: 8px;
+    padding: 20px 12px;
+    text-align: center;
 
-.context-menu,
-.context-submenu {
-    background: var(--river-100);
-    padding: 12px 10px;
-    border-radius: 10px;
-    opacity: 0;
-    scale: 0.95;
-    min-width: 200px;
-    position: relative;
-}
+    img.all-in-one-acc-img {
+        height: 60px;
+        border: 1px solid var(--river-900);
+        border-radius: 20px;
+        outline: 2px solid var(--lake-500);
+        outline-offset: 3px;
+    }
 
-.context-menu-category {
-    color: var(--neutral-500);
-    margin-top: 5px;
-    padding-top: 5px;
-    border-top: 1px solid var(--river-700);
-}
-
-.submenu-chevron {
-    position: absolute;
-    right: 20px;
-
-    i {
-        font-size: 1.5rem !important;
+    h3 {
+        margin-bottom: 2px;
     }
 }
 
-.context-menu {
-    min-width: 400px;
-}
-
-.context-menu-item {
-    padding: 12px 8px;
-    border-radius: 10px;
-    cursor: default !important;
+.log-in-cont-menu {
+    background: var(--river-700);
+    color: var(--river-100);
+    padding: 16px 12px;
+    margin-bottom: 6px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    font-family: 'Plus Jakarta Sans';
+    font-weight: 800;
     position: relative;
+    cursor: pointer;
+
+    &>span {
+        display: flex;
+        align-items: center;
+    }
+
+    .icon {
+        i {
+            font-size: 2rem !important;
+        }
+    }
+
+    p {
+        font-weight: normal;
+        margin: 0;
+        margin-top: 4px;
+        padding-left: calc(2rem + 6px);
+        font-family: "DM Sans";
+    }
 
     &:hover {
-        background: var(--lake-300);
+        background: var(--lake-700);
     }
-}
-
-.context-menu.open,
-.context-submenu.open {
-    opacity: 1;
-    scale: 1;
-    transition: 0.2s;
-}
-
-.context-menu-item:has(.account-context-section) {
-    padding: 0;
 }
 
 .account-context-section {
@@ -677,5 +496,56 @@ footer {
             text-decoration: underline;
             background: none;
         }
+    }
+}
+
+.outline-hover:hover,
+.outline-hover:focus-visible {
+    outline: 2px solid var(--lake-700);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    nav#main-navbar {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        padding: 6px 12px;
+    }
+
+    nav#main-navbar>.img-nav,
+    nav#main-navbar>.right-btns {
+        width: auto;
+    }
+
+    nav#main-navbar>.main-navigation {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        height: auto;
+        overflow-x: auto;
+        grid-auto-flow: unset;
+        grid-auto-columns: unset;
+    }
+
+    nav#main-navbar .main-navigation button {
+        flex: 0 0 auto;
+        padding: 6px 10px;
+        white-space: nowrap;
+    }
+
+    nav#main-navbar #account-chip {
+        grid-template-columns: 1fr;
+        min-width: 0;
+        padding: 5px;
+    }
+
+    nav#main-navbar #account-chip .my-acc-no-login {
+        display: none;
+    }
+
+    nav#main-navbar #account-chip>i {
+        font-size: 2rem !important;
     }
 }
