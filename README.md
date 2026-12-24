@@ -40,3 +40,23 @@ My socials can be found [here](https://coder230-dev.github.io/coder230-dev/pages
 You’re welcome to sign up and get the full experience across my projects.  
 Click [here](https://coder230-dev.github.io/coder230-dev/pages/accounts/signup) to create an account.  
 Accounts are hosted using a Supabase database — accounts may be removed or banned if necessary.
+
+# My Website Pages
+
+These pages are for my website and can be accessed from any device on [coder230-dev.github.io](https://coder230-dev.github.io/coder230-dev/pages/). Some pages can be used throughout the Bluebird Universe, such as the sign-in and sign-up pages.
+
+## Usage for Your Own Projects
+
+These pages were created by me with a little help from AI, so feel free to get ideas and add them to your projects. There are no limits on HTML, CSS, or JavaScript projects, so use as little or as much of the code as you need.
+
+## Directory
+
+### Bluebird ID Accounts
+
+- [Log in](https://coder230-dev.github.io/coder230-dev/pages/accounts/login/)
+- [Sign Up](https://coder230-dev.github.io/coder230-dev/pages/accounts/signup/)
+- [Log Out](https://coder230-dev.github.io/coder230-dev/pages/accounts/logout/logout.html)
+
+### "Link in Bio"
+
+- [Links](https://coder230-dev.github.io/coder230-dev/pages/links)

@@ -6,8 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#EEF1F3">
     <title>Page Not Found - Bluebird</title>
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/assets/theme.css">
+    <script>
+        const pagesMarker = '/pages/';
+        const markerIndex = window.location.pathname.indexOf(pagesMarker);
+        const siteBasePath = markerIndex < 0
+            ? '/'
+            : window.location.pathname.slice(0, markerIndex + pagesMarker.length);
+        const siteBase = new URL(siteBasePath, window.location.origin);
+        const baseElement = document.createElement('base');
+        baseElement.href = siteBase.href;
+        document.head.appendChild(baseElement);
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/theme.css">
     <style>
         body {
             display: grid;
@@ -125,7 +136,7 @@
             The page may have moved, or the address may be incorrect. You can head back home now.
         </p>
         <div class="not-found-actions">
-            <a class="not-found-home" href="/">Back to Bluebird</a>
+            <a class="not-found-home" href="index.html">Back to Bluebird</a>
             <button class="not-found-cancel" id="cancel-redirect" type="button">Stay here</button>
         </div>
         <p class="not-found-status" id="redirect-status" role="status" aria-live="polite">
@@ -136,7 +147,7 @@
     <script>
         const redirectStatus = document.getElementById('redirect-status');
         const redirectTimer = window.setTimeout(() => {
-            window.location.replace('/');
+            window.location.replace(new URL('index.html', document.baseURI));
         }, 8000);
 
         document.getElementById('cancel-redirect').addEventListener('click', () => {

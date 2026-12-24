@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --txt: light-dark(black, white);
+    /* Neutral minimal palette */
+    --white: light-dark(#fffefe, #1a1a1a);
+    /* Pure white → Charcoal black */
+    --snow-gray: light-dark(#f8f8f8, #222222);
+    /* Very light gray → Deep charcoal */
+    --cloud-gray: light-dark(#ededed, #2c2c2c);
+    /* Light gray → Soft dark gray */
+    --fog-gray: light-dark(#dadada, #3a3a3a);
+    /* Divider gray → Medium dark gray */
+    --ash-gray: light-dark(#c8c8c8, #555555);
+    /* Muted gray → Muted dark gray */
+
+    /* Primary accents */
+    --sunset-orange: #f6a25a;
+    /* Warm accent for buttons */
+    --deep-blue: light-dark(#1e3a5f, #2c4a6e);
+    /* Calm blue → Slightly brighter blue */
+    --warm-beige: #eadbc8;
+    /* Soft beige accent */
+    --soft-gray: #bfc4c9;
+    /* Neutral gray for icons */
+    --muted-gold: #d9a441;
+    /* Gold accent for highlights */
+
+    --text-main: light-dark(#1a1a1a, #f8f8f8);
+    --text-soft: light-dark(#555555, #c8c8c8);
+
+    --shadow-soft: light-dark(0px 2px 6px rgba(0, 0, 0, 0.06),
+            0px 2px 6px rgba(0, 0, 0, 0.3));
+}
+
+body {
+    background: var(--white);
+    padding: 0;
+    margin: 0;
+    color-scheme: light dark;
+}
+
+nav {
+    padding: 12px 15px;
+    background: var(--cloud-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    transition: top 0.3s, left 0.3s, border-radius 0.3s, width 0.3s;
+    z-index: 100;
+
+    &>div {
+        width: 100%;
+        gap: 10px;
+        display: flex;
+        align-items: center;
+
+        button {
+            height: 100%;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 15px;
+
+            i {
+                font-size: 1.6em;
+            }
+
+            &:hover {
+                transition: 0.2s;
+                background: var(--sunset-orange);
+            }
+        }
+
+        &:nth-of-type(2) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &:nth-of-type(3) {
+            display: flex;
+            align-items: center;
+            justify-content: right;
+        }
+
+        img {
+            max-height: 25px;
+        }
+
+        img.main-logo {
+            height: 25px;
+            filter: light-dark(invert(0), invert(1));
+        }
+    }
+
+}
+
+nav.pulled-from-top {
+    background: color-mix(in srgb, var(--cloud-gray) 50%, light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)));
+    position: sticky;
+    width: calc(100% - 20px - 2%);
+    top: 10px;
+    left: 50%;
+    transform: translate(-15px);
+    border-radius: 15px;
+}
+
+.nav-drawer {
+    background: var(--deep-blue);
+    border-radius: 15px;
+    padding: 2px 4px;
+    display: flex;
+    gap: 2px;
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        color: white;
+        font-family: "Poppins";
+        border-radius: none !important;
+
+        &:active {
+            background: var(--ash-gray);
+        }
+    }
+
+    button:hover {
+        background: light-dark(var(--fog-gray), lightgray);
+        color: rgb(30, 30, 30);
+        transition: none;
+    }
+}
+
+#theme-switch {
+    background: white;
+    color: black;
+
+    &:hover {
+        background: var(--sunset-orange);
+    }
+}
+
+.open-in-cont {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    position: relative;
+
+    .open-in,
+    button {
+        padding: 8px;
+        background: #063e1a;
+        color: white;
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        border: none;
+
+        &:hover {
+            background: #076929;
+        }
+    }
+
+    .open-in {
+        border-radius: 15px 2px 2px 15px;
+    }
+
+    button {
+        padding: 0 4px;
+        height: 40px;
+        border-radius: 2px 15px 15px 2px;
+    }
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 6px;
+    margin-top: 8px;
+}
+
+.featured-card:has(.ig-story-video-right) {
+    position: sticky;
+    top: 0;
+    max-height: calc(100vh - 50px - 50px);
+
+    video {
+        height: calc(100vh - 15px);
+    }
+}
+
+.grid-main-cards {
+    display: grid;
+    grid-template-areas: "1 2" "1 3";
+    grid-template-columns: 1.5fr auto;
+    gap: 5px;
+
+    &:nth-of-type(1) {
+        grid-area: 1;
+    }
+
+    &:nth-of-type(2) {
+        grid-area: 2;
+    }
+
+    &:nth-of-type(3) {
+        grid-area: 3;
+    }
+}
+
+.featured-card {
+    height: 65vh;
+    border-radius: 25px;
+    padding: 25px;
+    color: light-dark(black, white);
+    background: var(--snow-gray);
+}
+
+.featured-card.main-hello {
+    background: url('https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+    position: relative;
+    color: black;
+}
+
+.featured-card:has(video) {
+    padding: 8px;
+
+    video {
+        border-radius: 25px;
+    }
+}
+
+.ig-story-video-hello-card {
+    height: 100%;
+}
+
+
+.card-nav-btns {
+    margin-top: 10px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+
+    a,
+    button {
+        padding: 8px 12px;
+        background: var(--white);
+        color: light-dark(black, white);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        width: fit-content;
+        text-decoration: none;
+
+        i {
+            font-size: 1rem;
+        }
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+}
+
+#song-of-the-week-reminder {
+    padding: 12px;
+    margin: 0 6px 12px 6px;
+    background: var(--deep-blue);
+    color: white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    a {
+        padding: 8px 12px;
+        background: var(--white);
+        color: var(--txt);
+        border-radius: 15px;
+        display: inherit;
+        align-items: inherit;
+        gap: 5px;
+        text-decoration: none;
+
+        &:hover {
+            opacity: 0.8;
+        }
+
+        i {
+            font-size: 1rem;
+        }
+    }
+
+    &>div {
+
+        &>div {
+            display: flex;
+            gap: 8px;
+        }
+    }
+
+    .mystery-box {
+        background: white;
+        color: black;
+        height: 20px;
+        width: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+    }
+}
+
+/* song of the week */
+
+#overlay-song-week-animation {
+    background: var(--ash-gray);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--txt);
+
+    .overlay-screen {
+        text-align: center;
+
+        .week-of-txt {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--snow-gray);
+            width: fit-content;
+            position: relative;
+            left: 50%;
+            transform: translate(-50%);
+            padding: 8px;
+            border-radius: 15px;
+        }
+
+        img {
+            height: 200px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: none;
+            font-size: 1.4em;
+            background: black;
+            color: white;
+            font-family: "Poppins";
+            margin-top: 20px;
+
+            &:hover {
+                background: rgb(66, 66, 66);
+                cursor: pointer;
+                transform: rotate(2deg);
+                transition: 0.7s cubic-bezier(0.075, 0.82, 0.165, 1);
+            }
+        }
+
+        &.active {
+            animation: fadeIn 1s ease forwards;
+
+        }
+    }
+}
+
+#overlay-screen-2 {
+    display: flex;
+    align-items: center;
+    gap: 70px;
+
+    form {
+        background: var(--cloud-gray);
+        padding: 12px;
+        height: 600px;
+        width: 350px;
+        max-height: 70%;
+        text-align: left;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

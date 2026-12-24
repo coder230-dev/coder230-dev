@@ -1,6 +1,7 @@
 const accountChip = document.getElementById('account-chip');
-const pagesScriptUrl = document.currentScript?.src || new URL('/script.js', window.location.origin).href;
-const resolveSiteUrl = path => new URL(path, pagesScriptUrl).href;
+const scriptUrl = document.currentScript?.src || window.location.href;
+const siteBaseUrl = new URL('.', scriptUrl);
+const resolveSiteUrl = path => new URL(path.replace(/^\/+/, ''), siteBaseUrl).href;
 const resolveNavItem = item => item.href ? { ...item, href: resolveSiteUrl(item.href) } : item;
 
 let accountData = {};
@@ -111,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 navigation,
                 menus,
                 quickActions: navExpandQuickActions.map(resolveNavItem),
-                searchUrl: `${new URL('/search/', pagesScriptUrl).href}?q={query}`,
+                searchUrl: `${resolveSiteUrl('search/')}?q={query}`,
                 searchTrigger,
                 delay: 500
             });
@@ -120,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
             initializeNavExpand();
         } else {
             const navExpandScript = document.createElement('script');
-            navExpandScript.src = new URL('/assets/nav-expand/nav-expand.js', pagesScriptUrl).href;
+            navExpandScript.src = resolveSiteUrl('assets/nav-expand/nav-expand.js');
             navExpandScript.onload = initializeNavExpand;
             document.head.appendChild(navExpandScript);
         }
@@ -207,7 +208,7 @@ accountChip.addEventListener('click', () => {
         menuItems = [
             {
                 innerHtml: `<div class="login-nudge account-context-section">
-                    <img class="all-in-one-acc-img" src="/images/bluebird_icon_account.png" alt="Bluebird All in One Accounts">
+                    <img class="all-in-one-acc-img" src="${resolveSiteUrl('images/bluebird_icon_account.png')}" alt="Bluebird All in One Accounts">
                     <h3>One Account for Everything!</h3>
                     <br>
                     <span>Sign in or create your Bluebird Account today for easy access for our products.</span>
@@ -304,7 +305,7 @@ function loadHeaderCards() {
                 let button = document.createElement(linkI.type === 'link' ? 'a' : 'button');
                 button.innerHTML = linkI.label;
                 if (linkI.type === 'link') {
-                    button.href = linkI.href;
+                    button.href = resolveSiteUrl(linkI.href);
                 } else {
                     button.onclick = linkI.clickEvent;
                 }
@@ -370,9 +371,7 @@ async function setUpAccount() {
 }
 
 function openLink(url = '', target = '_parent') {
-    const baseUrl = window.location.origin;
-
-    url = new URL(url.replace(/^\/+/, ''), `${baseUrl}/`).href;
+    url = resolveSiteUrl(url);
 
     const a = document.createElement('a');
     a.href = url;
